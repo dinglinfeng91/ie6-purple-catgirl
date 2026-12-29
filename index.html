@@ -1,0 +1,875 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE6" />
+  <title>Gemini 紫发猫娘的 IE6 星空小窝 — 2005 上古兼容版</title>
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <style type="text/css">
+    /* ============================================================
+       纯正 IE6 (Trident 4) 兼容样式表
+       零 Flexbox / 零 Grid / 零 CSS3 / 零 rgba / 零变量
+       ============================================================ */
+    html {
+      /* IE6 防抖咒语：防止 expression() 悬浮元素滚动时疯狂闪烁 */
+      _background-image: url(about:blank);
+      _background-attachment: fixed;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 0 60px 0;
+      background: #F2F0F7 url(bg_tile.png) repeat;
+      color: #241E33;
+      font-family: "SimSun", "宋体", Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      text-align: center; /* IE6 居中兜底 */
+    }
+
+    h1, h2, h3, p, ul, li, form {
+      margin: 0;
+      padding: 0;
+    }
+
+    ul, li {
+      list-style: none;
+    }
+
+    img {
+      border: 0;
+      vertical-align: top;
+    }
+
+    a {
+      color: #4A3580;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #9E6B13;
+      text-decoration: none;
+    }
+
+    /* 1. 清除浮动 + 触发 IE6/7 hasLayout */
+    .clearfix {
+      *zoom: 1;
+    }
+    .clearfix:after {
+      content: ".";
+      display: block;
+      height: 0;
+      clear: both;
+      visibility: hidden;
+    }
+
+    /* 页面居中主容器（经典 900px 固定宽度） */
+    .page-wrap {
+      width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    /* IE6 条件注释专属黄色信息条 */
+    .ie6-bar {
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      background: #FFFFE1;
+      border: 1px solid #C9B458;
+      color: #3B3000;
+      font-size: 12px;
+    }
+
+    /* 经典 Windows 复古窗口外框（实心立体倒角边框） */
+    .win-frame {
+      background: #FFFFFF;
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #6E6585;
+      border-bottom: 2px solid #6E6585;
+      outline: 1px solid #4A3F66;
+    }
+
+    /* 标题栏：使用 1px 宽 PNG 平铺实现 IE6 原生渐变 */
+    .win-titlebar {
+      height: 30px;
+      line-height: 30px;
+      padding: 0 10px;
+      background: #3C2E6B url(titlebar_bg.png) repeat-x left top;
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .win-title-text {
+      float: left;
+      _display: inline; /* 防 IE6 双倍边距 */
+      letter-spacing: 1px;
+    }
+
+    .win-controls {
+      float: right;
+      _display: inline;
+      padding-top: 5px;
+    }
+
+    .win-btn {
+      float: left;
+      _display: inline;
+      width: 18px;
+      height: 18px;
+      line-height: 16px;
+      margin-left: 3px;
+      background: #E8E4F2;
+      color: #2A2044;
+      text-align: center;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      text-decoration: none;
+      border-top: 1px solid #FFFFFF;
+      border-left: 1px solid #FFFFFF;
+      border-right: 1px solid #4E4566;
+      border-bottom: 1px solid #4E4566;
+    }
+
+    .win-btn:hover {
+      background: #F6F4FB;
+      color: #7A4E0B;
+    }
+
+    /* 复古地址栏 / 导航条 */
+    .nav-bar {
+      padding: 7px 14px;
+      background: #ECE9F5;
+      border-bottom: 1px solid #C6BEDB;
+      font-size: 12px;
+    }
+
+    .nav-links {
+      float: left;
+      _display: inline;
+    }
+
+    .nav-links a {
+      float: left;
+      _display: inline;
+      margin-right: 8px;
+      padding: 2px 10px;
+      background: #FFFFFF;
+      color: #35275C;
+      text-decoration: none;
+      font-weight: bold;
+      border-top: 1px solid #FFFFFF;
+      border-left: 1px solid #FFFFFF;
+      border-right: 1px solid #8D83A8;
+      border-bottom: 1px solid #8D83A8;
+    }
+
+    .nav-links a:hover {
+      background: #4A3580;
+      color: #FFFFFF;
+    }
+
+    .env-badge {
+      float: right;
+      _display: inline;
+      padding: 2px 8px;
+      background: #FAF8FF;
+      border: 1px solid #B7ADD1;
+      color: #46376B;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    /* 主体双栏布局（纯 float + _display: inline） */
+    .main-body {
+      padding: 16px;
+      background: #FAF9FD;
+    }
+
+    .sidebar {
+      float: left;
+      _display: inline; /* IE6 双倍边距 Bug 修复 */
+      width: 264px;
+    }
+
+    .content-col {
+      float: right;
+      _display: inline;
+      width: 586px;
+    }
+
+    /* 通用复古内容模块 */
+    .panel {
+      margin-bottom: 16px;
+      background: #FFFFFF;
+      border: 1px solid #B8AFCE;
+    }
+
+    .panel-head {
+      padding: 6px 10px;
+      background: #EAE5F5;
+      border-bottom: 1px solid #C6BEDB;
+      color: #342659;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .panel-head span {
+      color: #A67214;
+      margin-right: 4px;
+    }
+
+    .panel-body {
+      padding: 12px;
+      min-height: 40px;
+      _height: 40px; /* IE6 不支持 min-height，但 height 会自动撑开 */
+    }
+
+    /* 左侧档案卡 */
+    .chibi-avatar-box {
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      background: #FFFFFF url(checker.png) repeat;
+      border: 1px solid #C6BEDB;
+    }
+
+    .chibi-avatar-box.ie6-grey-bug {
+      background: #B8C4D0 none; /* 模拟 IE6 透明 PNG 变灰蓝底 */
+    }
+
+    .png-demo-icon {
+      display: block;
+      width: 128px;
+      height: 128px;
+      margin: 0 auto;
+      background: url(cat.png) no-repeat center center;
+      /* IE6 拯救透明 PNG 变灰底 */
+      _background: none;
+      _filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='cat.png', sizingMethod='scale');
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .profile-table th,
+    .profile-table td {
+      padding: 4px 6px;
+      border-bottom: 1px dotted #D5CEE6;
+      text-align: left;
+    }
+
+    .profile-table th {
+      width: 72px;
+      color: #5C4F7D;
+      font-weight: normal;
+    }
+
+    .stat-track {
+      width: 120px;
+      height: 8px;
+      background: #EAE6F3;
+      border: 1px solid #B7ADD1;
+      font-size: 1px; /* 防止 IE6 空 div 撑出最小行高 */
+      line-height: 1px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 8px;
+      background: #5B3E96;
+      font-size: 1px;
+      line-height: 1px;
+    }
+
+    .stat-fill-gold {
+      background: #C48A1E;
+    }
+
+    /* 2005 经典按钮 */
+    .retro-btn {
+      display: inline-block;
+      *display: inline;
+      *zoom: 1;
+      padding: 4px 10px;
+      margin: 4px 4px 0 0;
+      background: #ECE8F6;
+      color: #2E2152;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      border-top: 1px solid #FFFFFF;
+      border-left: 1px solid #FFFFFF;
+      border-right: 1px solid #6F648C;
+      border-bottom: 1px solid #6F648C;
+    }
+
+    .retro-btn:hover {
+      background: #DFD7F2;
+      color: #7D5106;
+    }
+
+    .retro-btn-primary {
+      background: #4A3580;
+      color: #FFFFFF;
+      border-top: 1px solid #8A75C4;
+      border-left: 1px solid #8A75C4;
+      border-right: 1px solid #221640;
+      border-bottom: 1px solid #221640;
+    }
+
+    .retro-btn-primary:hover {
+      background: #5C449C;
+      color: #FFE599;
+    }
+
+    /* 2005 访客计数器 */
+    .counter-box {
+      margin: 6px 0 10px 0;
+      text-align: center;
+    }
+
+    .counter-digit {
+      display: inline-block;
+      *display: inline;
+      *zoom: 1;
+      width: 22px;
+      height: 28px;
+      line-height: 28px;
+      margin: 0 2px;
+      background: #231C36;
+      color: #F5D276;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 18px;
+      font-weight: bold;
+      border-top: 1px solid #0E0B17;
+      border-left: 1px solid #0E0B17;
+      border-right: 1px solid #6F648C;
+      border-bottom: 1px solid #6F648C;
+    }
+
+    /* 右侧主视觉：用户提供的紫色猫娘插画装裱框 */
+    .hero-artwork-wrap {
+      padding: 10px;
+      background: #1B1528;
+      border: 2px solid #C99A3B;
+      text-align: center;
+    }
+
+    .hero-artwork-img {
+      display: block;
+      width: 536px;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #4A3C6B;
+    }
+
+    .hero-caption {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #F4F1FA;
+      border: 1px solid #D1C9E3;
+      color: #362A54;
+    }
+
+    .hero-caption h1 {
+      font-size: 17px;
+      color: #2E1F54;
+      margin-bottom: 4px;
+    }
+
+    .hero-quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: #6E5B96;
+      font-size: 13px;
+    }
+
+    /* 经典双倍边距 Bug 演示盒 */
+    .float-lab {
+      padding: 8px;
+      background: #F6F4FB;
+      border: 1px dashed #A89CC4;
+      margin-bottom: 10px;
+    }
+
+    .box {
+      float: left;
+      margin-left: 20px;
+      _display: inline; /* 只有 IE6 认识下划线，防止左边距翻倍成 40px */
+      min-height: 52px;
+      _height: 52px;    /* IE6 min-height 替代写法 */
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border: 1px solid #7E6AA8;
+      color: #2C214A;
+      font-size: 12px;
+    }
+
+    .box-bug-demo {
+      margin-left: 40px;
+      border-color: #B84040;
+      background: #FFF2F2;
+    }
+
+    /* IE6 兼容特性表格 */
+    .hack-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .hack-table th {
+      padding: 6px 8px;
+      background: #EFEBF8;
+      border: 1px solid #C8C0DC;
+      color: #322457;
+      text-align: left;
+    }
+
+    .hack-table td {
+      padding: 6px 8px;
+      border: 1px solid #DAD4E8;
+      vertical-align: top;
+    }
+
+    .code-tag {
+      font-family: "Courier New", Courier, monospace;
+      background: #F2EFFA;
+      padding: 1px 4px;
+      border: 1px solid #D9D1EB;
+      color: #4B2E8A;
+    }
+
+    /* 复古留言板 */
+    .gb-input {
+      width: 180px;
+      padding: 3px 5px;
+      border: 1px solid #8E83AD;
+      font-family: "SimSun", Tahoma, sans-serif;
+      font-size: 12px;
+    }
+
+    .gb-textarea {
+      width: 540px;
+      height: 46px;
+      margin-top: 6px;
+      padding: 4px 6px;
+      border: 1px solid #8E83AD;
+      font-family: "SimSun", Tahoma, sans-serif;
+      font-size: 12px;
+    }
+
+    .gb-item {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: #FAF8FF;
+      border-left: 3px solid #674DA8;
+      border-top: 1px solid #E3DDF0;
+      border-right: 1px solid #E3DDF0;
+      border-bottom: 1px solid #E3DDF0;
+      font-size: 12px;
+    }
+
+    .gb-meta {
+      color: #70628F;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    /* 页脚状态栏 */
+    .win-statusbar {
+      padding: 6px 14px;
+      background: #E8E4F2;
+      border-top: 1px solid #B7ADD1;
+      color: #4E436B;
+      font-size: 12px;
+    }
+
+    .status-left {
+      float: left;
+      _display: inline;
+    }
+
+    .status-right {
+      float: right;
+      _display: inline;
+    }
+
+    /* ============================================================
+       3. 右下角悬浮紫发猫娘 (IE6 expression() + AlphaImageLoader)
+       ============================================================ */
+    .fixed-cat {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 146px;
+      text-align: center;
+      z-index: 999;
+      _position: absolute;
+      _bottom: auto;
+      _top: expression(eval(document.documentElement.scrollTop + document.documentElement.clientHeight - 190));
+    }
+
+    .cat-bubble {
+      margin-bottom: 6px;
+      padding: 6px 8px;
+      background: #FFFFE6;
+      border: 1px solid #6B5699;
+      color: #2C214A;
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .png-icon {
+      display: block;
+      width: 128px;
+      height: 128px;
+      margin: 0 auto;
+      cursor: pointer;
+      background: url(cat.png) no-repeat center center;
+      /* IE6 拯救透明 PNG 变灰底 */
+      _background: none;
+      _filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='cat.png', sizingMethod='scale');
+    }
+  </style>
+
+  <script type="text/javascript">
+    var IS_IE6 = false;
+  </script>
+  <!--[if IE 6]>
+    <script type="text/javascript">
+      IS_IE6 = true;
+      alert("检测到上古神器 IE6！本紫发猫娘页面正在靠黑魔法全速运行喵！");
+    </script>
+  <![endif]-->
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!--[if IE 6]>
+      <div class="ie6-bar">
+        <strong>[IE6 黑魔法已激活]</strong> 检测到您正在使用 Internet Explorer 6！已自动启用 AlphaImageLoader 透明修复、expression() 悬浮定位与 _display:inline 边距补丁。
+      </div>
+    <![endif]-->
+
+    <div class="win-frame">
+      <!-- 复古窗口标题栏 -->
+      <div class="win-titlebar clearfix">
+        <div class="win-title-text">&#9733; Gemini 紫发猫娘の星空小窝 - Microsoft Internet Explorer 6.0 兼容版</div>
+        <div class="win-controls clearfix">
+          <a href="javascript:void(0);" class="win-btn" onclick="sayCatQuote(); return false;" title="戳一下猫娘">_</a>
+          <a href="javascript:void(0);" class="win-btn" onclick="togglePngBug(); return false;" title="切换透明PNG测试">&#9633;</a>
+          <a href="javascript:void(0);" class="win-btn" onclick="alert('喵？想关掉本猫娘的 IE6 主页吗，才不给关呢！'); return false;" title="关闭">X</a>
+        </div>
+      </div>
+
+      <!-- 导航与浏览器检测栏 -->
+      <div class="nav-bar clearfix">
+        <div class="nav-links clearfix">
+          <a href="#gallery">猫娘画廊</a>
+          <a href="#ie6-lab">IE6 黑魔法实验</a>
+          <a href="#guestbook">星夜留言板</a>
+        </div>
+        <div class="env-badge" id="envBadge">浏览器引擎检测中...</div>
+      </div>
+
+      <!-- 主体双栏内容 -->
+      <div class="main-body clearfix">
+        <!-- 左侧栏 -->
+        <div class="sidebar">
+          <!-- 紫色猫娘 Q 版形象 & 档案 -->
+          <div class="panel">
+            <div class="panel-head"><span>&#10022;</span>紫发猫娘档案</div>
+            <div class="panel-body">
+              <div class="chibi-avatar-box" id="pngPreviewBox">
+                <span class="png-demo-icon" title="透明 PNG 紫色猫娘 Q 版"></span>
+              </div>
+              <table class="profile-table" cellspacing="0" cellpadding="0">
+                <tr>
+                  <th>代号</th>
+                  <td><strong>Gemini ♊ 紫发猫娘</strong></td>
+                </tr>
+                <tr>
+                  <th>瞳色</th>
+                  <td>左粉紫 / 右琥珀金</td>
+                </tr>
+                <tr>
+                  <th>特征</th>
+                  <td>紫发丸子头、猫耳、四角星发饰</td>
+                </tr>
+                <tr>
+                  <th>IE6 抗性</th>
+                  <td>
+                    <div class="stat-track"><div class="stat-fill" style="width: 118px;"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <th>傲娇指数</th>
+                  <td>
+                    <div class="stat-track"><div class="stat-fill stat-fill-gold" style="width: 106px;"></div></div>
+                  </td>
+                </tr>
+              </table>
+              <div style="margin-top: 8px;">
+                <a href="javascript:void(0);" class="retro-btn" id="btnPngToggle" onclick="togglePngBug(); return false;">模拟 IE6 灰底 Bug</a>
+                <a href="javascript:void(0);" class="retro-btn retro-btn-primary" onclick="feedCat(); return false;">投喂星糖 +1</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2005 访客计数器 -->
+          <div class="panel">
+            <div class="panel-head"><span>&#10022;</span>2005 经典访客计数器</div>
+            <div class="panel-body" style="text-align: center;">
+              <div style="font-size: 12px; color: #5C4F7D;">星夜小窝历史来访人次：</div>
+              <div class="counter-box" id="hitCounter">
+                <span class="counter-digit">0</span><span class="counter-digit">0</span><span class="counter-digit">2</span><span class="counter-digit">0</span><span class="counter-digit">0</span><span class="counter-digit">6</span>
+              </div>
+              <div style="font-size: 11px; color: #7C7099;">最佳浏览分辨率 1024×768 · IE 6.0+</div>
+            </div>
+          </div>
+
+          <!-- 黑魔法小贴士 -->
+          <div class="panel">
+            <div class="panel-head"><span>&#10022;</span>上古咒语备忘</div>
+            <div class="panel-body" style="font-size: 12px; color: #4A3F66;">
+              <p style="margin-bottom: 6px;">1. <strong>零 CSS3 依赖</strong>：所有渐变与底纹均用 PNG 平铺图片实现。</p>
+              <p style="margin-bottom: 6px;">2. <strong>纯 ES3 脚本</strong>：只用 <span class="code-tag">var</span> 与 <span class="code-tag">getElementById</span>，IE6 直接跑通。</p>
+              <p>3. <strong>右下角猫娘</strong>：戳她会吐槽喵！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧主内容区 -->
+        <div class="content-col">
+          <!-- 主立绘展示（用户发来的紫色猫娘图） -->
+          <div class="panel" id="gallery">
+            <div class="panel-head"><span>&#10022;</span>Gemini ♊ 星夜紫发猫娘 · 主立绘展示</div>
+            <div class="panel-body">
+              <div class="hero-artwork-wrap">
+                <img src="gemini_catgirl.jpg" alt="Gemini 紫色猫娘插画" class="hero-artwork-img" />
+              </div>
+              <div class="hero-caption">
+                <h1>Gemini ♊ 紫发猫娘 — IE6 存活认证页</h1>
+                <p class="hero-quote">"Some stories only happen in the night."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- IE6 黑魔法实验室 -->
+          <div class="panel" id="ie6-lab">
+            <div class="panel-head"><span>&#10022;</span>IE6 上古黑魔法实验室（实时生效中）</div>
+            <div class="panel-body">
+              <div class="float-lab clearfix">
+                <div class="box" id="floatDemoBox">
+                  <strong>左浮动盒子</strong><br />
+                  当前 <span class="code-tag">margin-left: 20px</span>（已施放 <span class="code-tag">_display: inline</span> 防止 IE6 翻倍成 40px）
+                </div>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <a href="javascript:void(0);" class="retro-btn" id="btnMarginDemo" onclick="toggleMarginBug(); return false;">预览 IE6 双倍边距 Bug (40px)</a>
+                <a href="javascript:void(0);" class="retro-btn" onclick="alert('检测到上古神器 IE6（模拟弹窗），本紫发猫娘页面正在靠黑魔法勉强运行喵！'); return false;">触发 IE6 复古弹窗</a>
+              </div>
+
+              <table class="hack-table" cellspacing="0" cellpadding="0">
+                <tr>
+                  <th style="width: 145px;">黑魔法咒语</th>
+                  <th>解决的 IE6 经典绝症</th>
+                </tr>
+                <tr>
+                  <td><span class="code-tag">*zoom: 1;</span></td>
+                  <td>触发 IE6/7 神秘的 <strong>hasLayout</strong>，配合 <span class="code-tag">.clearfix:after</span> 清除浮动。</td>
+                </tr>
+                <tr>
+                  <td><span class="code-tag">_display: inline;</span></td>
+                  <td>修复左浮动元素叠加左外边距时莫名翻倍的“双倍边距 Bug”。</td>
+                </tr>
+                <tr>
+                  <td><span class="code-tag">_height: 40px;</span></td>
+                  <td>IE6 不认 <span class="code-tag">min-height</span>，利用其 <span class="code-tag">height</span> 自动撑开特性做降级。</td>
+                </tr>
+                <tr>
+                  <td><span class="code-tag">_top: expression(...)</span></td>
+                  <td>给右下角紫发猫娘硬造 <span class="code-tag">position: fixed</span>，搭配 <span class="code-tag">about:blank</span> 防止滚动闪烁。</td>
+                </tr>
+                <tr>
+                  <td><span class="code-tag">AlphaImageLoader</span></td>
+                  <td>拯救 24 位透明 <span class="code-tag">cat.png</span> 在 IE6 里变成丑陋灰蓝底的问题。</td>
+                </tr>
+                <tr>
+                  <td><span class="code-tag">&lt;!--[if IE 6]&gt;</span></td>
+                  <td>微软官方条件注释后门，仅 IE6 解析顶部警告条与弹窗。</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- 复古留言板（纯 ES3 DOM 操作） -->
+          <div class="panel" id="guestbook">
+            <div class="panel-head"><span>&#10022;</span>星夜留言板（纯 ES3 驱动，IE6 可留言）</div>
+            <div class="panel-body">
+              <form action="#" onsubmit="return postGuestbook();">
+                <div>
+                  昵称：<input type="text" id="gbName" class="gb-input" value="IE6 考古学家" />
+                  <a href="javascript:void(0);" class="retro-btn retro-btn-primary" onclick="postGuestbook(); return false;" style="margin-left: 8px;">发表留言</a>
+                </div>
+                <div>
+                  <textarea id="gbMsg" class="gb-textarea" rows="2" cols="60">紫发猫娘太好看了，居然连 IE6 都能完美打开喵！</textarea>
+                </div>
+              </form>
+              <div id="gbList">
+                <div class="gb-item">
+                  <div class="gb-meta"><strong>站长 · 紫发猫娘</strong> 发表于 2005-12-29 23:08</div>
+                  <div>欢迎来到本喵的 IE6 星空小窝！没有 Flexbox 和圆角也能一样精致喵～</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 窗口底部状态栏 -->
+      <div class="win-statusbar clearfix">
+        <div class="status-left">完成 — 已加载 XHTML 1.0 Transitional + IE6 兼容补丁包</div>
+        <div class="status-right">Internet 区域 · Powered by 纯手写古法前端</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右下角悬浮透明紫发猫娘（IE6 expression + AlphaImageLoader） -->
+  <div class="fixed-cat">
+    <div class="cat-bubble" id="catBubble">喵～我是用 AlphaImageLoader 保护的透明紫发猫娘，点我试试！</div>
+    <a href="javascript:void(0);" class="png-icon" onclick="sayCatQuote(); return false;" title="点击紫发猫娘"></a>
+  </div>
+
+  <script type="text/javascript">
+    /* 纯 ES3 语法：严格兼容 IE6 JScript 5.6 */
+    var hitCount = 2006;
+    var pngBugOn = false;
+    var marginBugOn = false;
+    var quoteIndex = 0;
+    var catQuotes = [
+      "哼，才不是特意为了 IE6 才写 _display: inline 的呢喵！",
+      "CPU 警告：IE6 一滚动 expression() 就开始烤肉啦！",
+      "本猫娘的 cat.png 可是真透明，不信点左边切灰底看看喵～",
+      "大清虽然亡了，但我的 XHTML 1.0 骨架依然稳如泰山！",
+      "Some stories only happen in the night... 尤其是改 IE6 Bug 的深夜喵！"
+    ];
+
+    function initEnv() {
+      var badge = document.getElementById("envBadge");
+      if (!badge) { return; }
+      if (IS_IE6) {
+        badge.innerHTML = "当前内核：<strong>IE 6.0 (黑魔法全开)</strong>";
+      } else {
+        badge.innerHTML = "当前内核：现代浏览器（IE6 Hack 已安全静默）";
+      }
+    }
+
+    function renderCounter() {
+      var box = document.getElementById("hitCounter");
+      if (!box) { return; }
+      var s = String(hitCount);
+      while (s.length < 6) {
+        s = "0" + s;
+      }
+      var html = "";
+      for (var i = 0; i < s.length; i++) {
+        html += '<span class="counter-digit">' + s.charAt(i) + '</span>';
+      }
+      box.innerHTML = html;
+    }
+
+    function feedCat() {
+      hitCount = hitCount + 1;
+      renderCounter();
+      var bubble = document.getElementById("catBubble");
+      if (bubble) {
+        bubble.innerHTML = "收到一颗星糖喵！访客数已变成 <strong>" + hitCount + "</strong>～";
+      }
+    }
+
+    function sayCatQuote() {
+      var bubble = document.getElementById("catBubble");
+      if (!bubble) { return; }
+      bubble.innerHTML = catQuotes[quoteIndex];
+      quoteIndex = (quoteIndex + 1) % catQuotes.length;
+    }
+
+    function togglePngBug() {
+      var box = document.getElementById("pngPreviewBox");
+      var btn = document.getElementById("btnPngToggle");
+      if (!box || !btn) { return; }
+      pngBugOn = !pngBugOn;
+      if (pngBugOn) {
+        box.className = "chibi-avatar-box ie6-grey-bug";
+        btn.innerHTML = "恢复透明 PNG 效果";
+      } else {
+        box.className = "chibi-avatar-box";
+        btn.innerHTML = "模拟 IE6 灰底 Bug";
+      }
+    }
+
+    function toggleMarginBug() {
+      var box = document.getElementById("floatDemoBox");
+      var btn = document.getElementById("btnMarginDemo");
+      if (!box || !btn) { return; }
+      marginBugOn = !marginBugOn;
+      if (marginBugOn) {
+        box.className = "box box-bug-demo";
+        box.innerHTML = '<strong>双倍边距 Bug 触发中！</strong><br />没有 <span class="code-tag">_display: inline</span> 时，IE6 会把 20px 硬生生拉成 40px！';
+        btn.innerHTML = "施放 _display: inline 修复";
+      } else {
+        box.className = "box";
+        box.innerHTML = '<strong>左浮动盒子</strong><br />当前 <span class="code-tag">margin-left: 20px</span>（已施放 <span class="code-tag">_display: inline</span> 防止 IE6 翻倍成 40px）';
+        btn.innerHTML = "预览 IE6 双倍边距 Bug (40px)";
+      }
+    }
+
+    function postGuestbook() {
+      var nameInput = document.getElementById("gbName");
+      var msgInput = document.getElementById("gbMsg");
+      var list = document.getElementById("gbList");
+      if (!nameInput || !msgInput || !list) { return false; }
+
+      var name = nameInput.value.replace(/^\s+|\s+$/g, "");
+      var msg = msgInput.value.replace(/^\s+|\s+$/g, "");
+      if (name === "") { name = "路过的旅人"; }
+      if (msg === "") {
+        alert("留言内容不能为空喵！");
+        return false;
+      }
+
+      var item = document.createElement("div");
+      item.className = "gb-item";
+
+      var meta = document.createElement("div");
+      meta.className = "gb-meta";
+      var strong = document.createElement("strong");
+      strong.appendChild(document.createTextNode(name));
+      meta.appendChild(strong);
+      meta.appendChild(document.createTextNode(" 刚刚留言"));
+
+      var body = document.createElement("div");
+      body.appendChild(document.createTextNode(msg));
+
+      item.appendChild(meta);
+      item.appendChild(body);
+      list.insertBefore(item, list.firstChild);
+
+      msgInput.value = "";
+      return false;
+    }
+
+    initEnv();
+  </script>
+</body>
+</html>
